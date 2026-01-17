@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="content-section mt-4">
+    <div class="article-metadata">
+        <small class="text-muted">{{ post.date_posted.strftime('%Y-%m-%d') }}</small>
+    </div>
+    <h2 class="article-title">{{ post.title }}</h2>
+    <p class="article-content" style="white-space: pre-line;">{{ post.content }}</p>
+    <hr>
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">უკან დაბრუნება</a>
+</article>
+{% endblock content %}

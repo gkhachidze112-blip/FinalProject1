@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow border-0 rounded-lg mt-3">
+                <div class="card-body p-4">
+                    <h2 class="text-center text-success mb-4 font-weight-bold">🌿 ახალი ეკო-სიახლის დამატება</h2>
+                    <p class="text-center text-muted mb-4">შეავსეთ ფორმა, რათა გაუზიაროთ სიახლე EcoGuide-ის მომხმარებლებს.</p>
+                    <hr>
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+
+                        <div class="form-group">
+                            {{ form.title.label(class="h5 font-weight-normal") }}
+                            {% if form.title.errors %}
+                                {{ form.title(class="form-control form-control-lg is-invalid") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.title.errors %}
+                                        <span>{{ error }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.title(class="form-control form-control-lg", placeholder="მაგ: როგორ დავზოგოთ წყალი ყოველდღიურად") }}
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group mt-4">
+                            {{ form.content.label(class="h5 font-weight-normal") }}
+                            {% if form.content.errors %}
+                                {{ form.content(class="form-control is-invalid", rows="10") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.content.errors %}
+                                        <span>{{ error }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.content(class="form-control", rows="10", placeholder="დაწერეთ თქვენი სტატია აქ...") }}
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group mt-5">
+                            {{ form.submit(class="btn btn-outline-success btn-lg px-5 font-weight-bold") }}
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg px-5">გაუქმება</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

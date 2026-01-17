@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h3 class="font-weight-light">შექმენი ანგარიში</h3>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+
+                        <div class="form-group">
+                            {{ form.username.label(class="small mb-1 font-weight-bold") }}
+                            {% if form.username.errors %}
+                                {{ form.username(class="form-control is-invalid") }}
+                                <div class="invalid-feedback">
+                                    {% for error in form.username.errors %}
+                                        <span>{{ error }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.username(class="form-control py-4", placeholder="შეიყვანეთ სახელი") }}
+                            {% endif %}
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.password.label(class="small mb-1 font-weight-bold") }}
+                                    {{ form.password(class="form-control py-4", placeholder="პაროლი") }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form.confirm_password.label(class="small mb-1 font-weight-bold") }}
+                                    {{ form.confirm_password(class="form-control py-4", placeholder="გაიმეორეთ პაროლი") }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4 mb-0">
+                            {{ form.submit(class="btn btn-success btn-block py-2 font-weight-bold") }}
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-white">
+                    <div class="small"><a href="{{ url_for('login') }}">უკვე გაქვთ ანგარიში? გადადით ავტორიზაციაზე</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

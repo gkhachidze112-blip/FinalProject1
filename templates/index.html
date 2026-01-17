@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-10 text-center mb-5">
+            <h1 class="display-4">კეთილი იყოს თქვენი მობრძანება EcoGuide-ზე!</h1>
+            <p class="lead text-muted">იპოვეთ უახლესი რჩევები მდგრადი ცხოვრებისთვის საქართველოში.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for post in news %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h2 class="card-title text-success">{{ post.title }}</h2>
+                        <p class="card-text text-secondary">{{ post.content[:200] }}...</p>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <small class="text-muted">გამოქვეყნდა: {{ post.date_posted.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
